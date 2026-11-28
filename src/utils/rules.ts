@@ -451,12 +451,12 @@ export function evaluateGroup2PhoneReturn(now: Date, hasHomeworkRegistered: bool
       starsAwarded: 0,
       fineThb: 0,
       freeDayPenaltyDelta: 1,
-      phoneBlockedReason: 'คืนมือถือเกิน 21:00 น. (หักสิทธิ์ Free Day วันศุกร์ 1 วัน)',
+      phoneBlockedReason: 'คืนมือถือเกิน 21:00 น. (หักสิทธิ์ Free Day วันเสาร์ 1 วัน)',
       isLate: true,
       titleTh: 'คืนมือถือเกิน 21:00 น.! ⛔',
-      messageTh: 'บันทึกโทษอัตโนมัติ: หักสิทธิ์ Free Day วันศุกร์ 1 วัน!',
+      messageTh: 'บันทึกโทษอัตโนมัติ: หักสิทธิ์ Free Day วันเสาร์ 1 วัน!',
       titleEn: 'Returned After 21:00! ⛔',
-      messageEn: 'Automatic penalty recorded: Deducted 1 Friday Free Day privilege.',
+      messageEn: 'Automatic penalty recorded: Deducted 1 Saturday Free Day privilege.',
       tone: 'pink',
     };
   }

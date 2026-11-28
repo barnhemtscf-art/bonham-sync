@@ -64,7 +64,7 @@ import {
 } from './utils/pastelFrames';
 
 const STORAGE_KEY = 'barnhem_super_app_v1';
-const DOOR_COMMANDS_V2_MIGRATED_KEY = 'barnhem_door_cmds_v2_migrated';
+const DOOR_COMMANDS_V3_MIGRATED_KEY = 'barnhem_door_cmds_v3_migrated';
 
 const ROLE_ORDER: Record<Member['role'], number> = {
   manager: 0,
@@ -107,12 +107,12 @@ function loadInitialState(): BarnhemState {
       }
       return m;
     });
-    const hasMigratedDoorV2 = window.localStorage.getItem(DOOR_COMMANDS_V2_MIGRATED_KEY) === '1';
-    const nextDoorCommands = hasMigratedDoorV2
+    const hasMigratedDoorV3 = window.localStorage.getItem(DOOR_COMMANDS_V3_MIGRATED_KEY) === '1';
+    const nextDoorCommands = hasMigratedDoorV3
       ? parsed.settings?.doorCommands
       : createDefaultDoorCommands(migratedMembers);
-    if (!hasMigratedDoorV2) {
-      window.localStorage.setItem(DOOR_COMMANDS_V2_MIGRATED_KEY, '1');
+    if (!hasMigratedDoorV3) {
+      window.localStorage.setItem(DOOR_COMMANDS_V3_MIGRATED_KEY, '1');
     }
     return {
       ...parsed,

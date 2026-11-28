@@ -27,7 +27,7 @@ interface DoorCommandsManagerSectionProps {
 }
 
 const PENALTY_OPTIONS: Array<{ value: DoorCommandPenaltyType; labelTh: string; needsValue: boolean; valueLabelTh?: string }> = [
-  { value: 'deduct_free_day', labelTh: '🗓️ หักสิทธิ์ Free Day วันศุกร์', needsValue: true, valueLabelTh: 'วัน' },
+  { value: 'deduct_free_day', labelTh: '🗓️ หักสิทธิ์ Free Day วันเสาร์', needsValue: true, valueLabelTh: 'วัน' },
   { value: 'deduct_stars', labelTh: '⭐ หักดาวสะสม', needsValue: true, valueLabelTh: 'ดวง' },
   { value: 'fixed_fine', labelTh: '🧾 ปรับเงินคงที่', needsValue: true, valueLabelTh: 'บาท' },
   { value: 'fine_per_min', labelTh: '💸 ปรับเงินรายนาที (สูงสุด 50 บาท)', needsValue: true, valueLabelTh: 'บาท/นาที' },
@@ -64,7 +64,7 @@ const EMPTY_PENALTY_FORM = (kids: Member[]): DoorCommandConfig => ({
   titleTh: 'บทลงโทษ',
   descriptionTh: 'บันทึกบทลงโทษประจำวัน (พี่เลี้ยงใส่ PIN ยืนยันเพื่อบันทึกโทษทันที)',
   emoji: '⚖️',
-  activeDays: ['mon', 'tue', 'wed', 'thu', 'sat', 'sun', 'holiday'],
+  activeDays: [...ALL_DOOR_COMMAND_DAYS],
   startTime: '00:00',
   endTime: '23:59',
   earlyMinutes: 0,

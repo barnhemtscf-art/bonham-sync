@@ -132,9 +132,10 @@ test('Group 2 weekend rules and night phone return penalties', () => {
   assert.equal(evaluateGroup2Morning(new Date(2026, 10, 22, 8, 10), false).starsAwarded, 15);
   assert.ok(evaluateGroup2Morning(new Date(2026, 10, 22, 8, 25), false).phoneBlockedReason);
 
-  // Return without homework > 21:00 => deduct Friday Free Day
+  // Return without homework > 21:00 => deduct Saturday Free Day
   const retNoHwLate = evaluateGroup2PhoneReturn(new Date(2026, 10, 17, 21, 5), false);
   assert.equal(retNoHwLate.freeDayPenaltyDelta, 1);
+  assert.match(retNoHwLate.phoneBlockedReason || '', /วันเสาร์/);
 
   // Return with homework <= 22:45 on Tuesday => OK +5 stars
   const retHwOk = evaluateGroup2PhoneReturn(new Date(2026, 10, 17, 22, 40), true);
@@ -549,10 +550,29 @@ test('door command buttons enforce schedule, activeDays, dynamic 22:45 deadline,
     true
   );
 
-  // Dedicated Penalty command: requires staff PIN, applies penalty immediately, supports custom reason & multiple records per day
+  // Saturday Free Day schedule assertions:
+  // Sunday wake-up commands are active on Sunday and inactive on Saturday
+  const wakeSrCmd = commands.find((c) => c.id === 'cmd_weekend_wake_sr')!;
+  const wakeJrCmd = commands.find((c) => c.id === 'cmd_weekend_wake_jr')!;
+  assert.equal(wakeSrCmd.titleTh, 'เช็คอินตื่นวันอาทิตย์เด็กโต');
+  assert.equal(wakeJrCmd.titleTh, 'อรุณสวัสวันอาทิตย์เด็กเล็ก');
+  assert.equal(getDoorCommandAvailability(wakeSrCmd, new Date(2026, 10, 21, 8, 20)).status, 'inactive_day'); // Sat
+  assert.equal(getDoorCommandAvailability(wakeSrCmd, new Date(2026, 10, 22, 8, 20)).status, 'open_ontime'); // Sun
+  assert.equal(getDoorCommandAvailability(wakeJrCmd, new Date(2026, 10, 22, 8, 38)).status, 'open_ontime'); // Sun
+
+  // Homework & Return Phone active on Friday, inactive on Saturday (Free Day)
+  assert.equal(getDoorCommandAvailability(homeworkCmd, new Date(2026, 10, 20, 20, 35)).status, 'open_ontime'); // Fri
+  assert.equal(getDoorCommandAvailability(homeworkCmd, new Date(2026, 10, 21, 20, 35)).status, 'inactive_day'); // Sat
+  assert.equal(getDoorCommandAvailability(returnCmd, new Date(2026, 10, 20, 20, 50)).status, 'open_ontime'); // Fri
+  assert.equal(getDoorCommandAvailability(returnCmd, new Date(2026, 10, 21, 20, 50)).status, 'inactive_day'); // Sat
+
+  // Dedicated Penalty command: active on all 8 day types (including Friday & Saturday), requires staff PIN
   const penaltyCmd = commands.find((c) => c.id === 'cmd_penalty')!;
   assert.equal(penaltyCmd.commandKind, 'penalty');
   assert.equal(penaltyCmd.authMode, 'staff_pin');
+  assert.equal(penaltyCmd.activeDays?.length, 8);
+  assert.equal(getDoorCommandAvailability(penaltyCmd, new Date(2026, 10, 20, 12, 0)).status, 'open_ontime'); // Fri
+  assert.equal(getDoorCommandAvailability(penaltyCmd, new Date(2026, 10, 21, 12, 0)).status, 'open_ontime'); // Sat
 
   const penaltyWrongPin = executeDoorCommand({
     cmd: penaltyCmd,

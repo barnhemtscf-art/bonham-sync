@@ -24,7 +24,7 @@ export interface PenaltyRecord {
   dateStr: string;
   reason: string;
   fineThb: number;
-  phoneRestrictedUntil?: string; // e.g., "18:30", "พรุ่งนี้ 18:30 น.", "หัก Free Day วันศุกร์ 1 วัน"
+  phoneRestrictedUntil?: string; // e.g., "18:30", "พรุ่งนี้ 18:30 น.", "หัก Free Day วันเสาร์ 1 วัน"
   freeDayDeducted?: number;
   resolved: boolean;
 }

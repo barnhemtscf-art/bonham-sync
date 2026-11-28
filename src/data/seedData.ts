@@ -340,8 +340,8 @@ export const INITIAL_SHOP_ITEMS: ShopItem[] = [
   },
   {
     id: 'snack_popcorn',
-    name: 'ป๊อปคอร์นคาราเมลดูหนังวันศุกร์',
-    nameEn: 'Friday Caramel Popcorn',
+    name: 'ป๊อปคอร์นคาราเมลดูหนังวันเสาร์',
+    nameEn: 'Saturday Caramel Popcorn',
     priceStars: 60,
     category: 'snack',
     emoji: '🍿',
